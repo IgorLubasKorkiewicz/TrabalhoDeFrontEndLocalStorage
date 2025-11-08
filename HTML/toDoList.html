@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To do list</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Ponnala&family=Tomorrow:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Yarndings+20&display=swap" rel="stylesheet">
+    
+
+
+    
+  </head>
+  <body>
+    <div id ='tudo'>
+    <header>
+      <h1 class="titulo"></h1> 
+    </header>
+    <main>
+      <div id = 'BackupsDaLista'>
+        <input type='button' value='Gravar Lista' id="gravar">
+        <input type='button' value='Recuperar Lista' id="recuperar">
+        <input type='button' value='Limpar' id="limpar">
+        <br>
+      </div>
+      
+      <div id="ToDo">
+        <label for="tarefa">Tarefa:</label><br>
+        <input type="text" name="tarefa" id="tarefa"><br>
+      
+        
+        <label for="data_entrega">Data de Entrega:</label><br>
+        <input type="date" name="data_entrega" id="data_entrega"><br>
+
+        
+        <input type='button'  value='Adicionar Tarefa' id="adicionar"> <br>
+        <section id="lista">...</section>
+
+        <!--Desative quando não for halloween -->
+        <div id="escondido"><button class="easterEgg" onclick="ativar()">e</button></div> 
+      
+      </div>
+    </main>
+
+    <script>
+      
+      let count;
+      const today = new Date();
+      const year = today.getFullYear();
+      const month = today.getMonth() + 1;
+      const day = today.getDate();
+      let current_date = `${year}-${month}-${day}`
+      
+      document.querySelector('.titulo').innerHTML = `To do list ${day}/${month}/${year}`
+      document.querySelector('#adicionar').addEventListener('click', insereTarefa);
+      document.querySelector('#gravar').addEventListener('click', gravar);
+      document.querySelector('#recuperar').addEventListener('click', recuperar);
+      document.querySelector('#limpar').addEventListener('click', limpar);
+      let toDoList=[]; //Variável com os dados da TODO list
+      let toDoListOld = []; //Variável de dados feitos.
+
+      function mostra() {
+        let valor = `<h1 class = 'titulo'> Tarefas a fazer</h1> `;
+        count = 0;
+        for (let i = 0; i < toDoList.length; i++) {
+          valor += `
+          <input type="checkbox" id="tarefa${i}" onclick ="excluirTarefa(${i})">
+          <label for="tarefa${i}">${toDoList[i].tarefa} - data: ${toDoList[i].data}</label><br>`;
+          if (!(toDoList[i].data === '')){
+            count += contarTarefasAFazer(toDoList[i].data);
+          }
+        }
+
+        valor += `<h1 class = 'titulo'> Tarefas feitas</h1>`
+
+        for (let i = 0; i < toDoListOld.length; i++) {
+          valor += `
+          <input type="checkbox" id="tarefaf${i}" onclick ="excluirTarefaFeita(${i})">
+          <label for="tarefa${i}">${toDoListOld[i].tarefa} - data: ${toDoListOld[i].data}</label><br>`;
+        }
+        document.querySelector("#lista").innerHTML = valor;
+
+        document.querySelector('.titulo').innerHTML = `To do list ${day}/${month}/${year} - Tarefas a fazer: ${count}`;
+      }
+
+      // Inclui e exclui terefas no array toDoList
+      function insereTarefa() {
+        toDoList.push( {
+          tarefa:document.querySelector("#tarefa").value,
+          data:document.querySelector("#data").value}
+          );
+        mostra();
+      }
+      function excluirTarefa(num) {
+        toDoListOld.push(toDoList[num])
+        toDoList.splice(num, 1);
+        mostra();
+      }
+      
+      function excluirTarefaFeita(num)
+      {
+        toDoListOld.splice(num, 1);
+        mostra();
+      }
+
+      //Operações no localstorage
+      function gravar()
+      {
+        localStorage.setItem("lista",JSON.stringify(toDoList));
+        localStorage.setItem("listaOld",JSON.stringify(toDoListOld));
+      }
+      function recuperar()
+      {
+        toDoList=[];
+        toDoListOld =[];
+        lista=localStorage.getItem("lista");
+        lista2 = localStorage.getItem('listaOld');
+        if(lista){
+          toDoList=JSON.parse(lista);
+        }
+        if(lista2)
+        {
+          toDoListOld=JSON.parse(lista2);
+        }
+        mostra();
+      }
+      function limpar() {
+         localStorage.removeItem('lista');
+         localStorage.removeItem('listaOld')
+         toDoList=[];
+         toDoListOld= [];
+         mostra();
+      }
+      
+
+  const linkElement = document.createElement('link');
+  linkElement.rel = 'stylesheet';
+  linkElement.href = '../CSS/css.css';
+  document.head.appendChild(linkElement);      
+
+    
+  
+      
+    </script>
+    <script src="../JS/js.js"></script>
+    <script src="../JS/JavaScript.js"></script>
+    <script>recuperar()</script>
+  </body>
+</html>

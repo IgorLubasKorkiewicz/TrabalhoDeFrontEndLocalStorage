@@ -1,0 +1,112 @@
+:root
+{--asgas:39;
+ --global-text-family:"Tomorrow", sans-serif;
+ /* --global-text-family:"Yarndings 20", system-ui; */
+}
+
+.flexbox
+{
+  display:flex;
+  flex-direction: column;
+  justify-content: center;
+  align-content: center;
+  text-align: center;
+  color: crimson;
+}
+main
+{
+    
+  display:grid;
+  text-align: center;
+  justify-items: center;
+  align-items: center;
+  
+}
+
+
+.yarndings-20-regular {
+  font-family: "Yarndings 20", system-ui;
+  font-weight: 400;
+  font-style: normal;
+}
+  
+  .tomorrow-regular {
+    font-family: "Tomorrow", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+  }
+  
+  .tomorrow-medium {
+    font-family: "Tomorrow", sans-serif;
+    font-weight: 500;
+    font-style: normal;
+  }
+  
+ 
+  .lobster-regular {
+    font-family: "Lobster", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  .ponnala-regular {
+    font-family: "Ponnala", system-ui;
+    font-weight: 400;
+    font-style: normal;
+  }
+  
+  [type = 'button']
+  {
+    padding: 1vw;
+  }
+
+*
+{
+    font-family: var(--global-text-family);
+
+    /* border: solid black 1px;   */
+}
+body{
+  /* background: #f2f5f9; */
+  
+    align-items: flex-start;
+    justify-content:center ;
+ background-image: none;
+ background-color: black;
+
+}
+div#tudo
+{
+  border:6px solid rgb(0,0,0);
+  border-radius: 10px;
+  width: 50vw;
+}
+
+header
+{
+  
+    display:grid;
+    text-align: center;
+    justify-items: center;
+    align-items: center;
+}
+.titulo
+{
+    color: black;
+    text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 15px #ff0000, 0 0 20px #ff0000;
+    margin-bottom: 5vh
+}
+
+button.easterEgg {
+  position: fixed;       
+  top: 20px;             
+  right: 20px;           
+  width: 50px;           
+  height: 50px;
+  background: transparent; 
+  /* background: rgb(69, 0,0); */
+  border: none;          
+  cursor: pointer;       
+  z-index: 9999;         
+  opacity: 0;            
+}
